@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Assignment1" default="jar" basedir=".">
+
+    <!-- ===== Properties ===== -->
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="jar.dir" value="${build.dir}/jar"/>
+    <property name="lib.dir" value="resources"/> <!-- JARs are here -->
+    <property name="Main.class" value="com.training.ordermanagement.DriverClass.java"/>
+
+    <!-- ===== Clean ===== -->
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+    </target>
+    
+    <target name="init">
+        <mkdir dir="${resources.dir}"/>
+    </target>
+
+    <!-- ===== Compile ===== -->
+    <target name="compile" depends="clean">
+        <mkdir dir="${classes.dir}"/>
+
+        <!-- Classpath for all JARs in resources -->
+        <path id="compile.classpath">
+            <fileset dir="${resources.dir}" includes="**/*.jar"/>
+        </path>
+
+        <javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               includeantruntime="false"
+               debug="true"
+               classpathref="compile.classpath"/>
+    </target>
+
+    <!-- ===== JAR ===== -->
+    <target name="jar" depends="compile">
+        <mkdir dir="${jar.dir}"/>
+
+        <jar destfile="${jar.dir}/Ordermanagement" basedir="${classes.dir}">
+            <!-- Include dependency JARs in the JAR (optional) -->
+            <zipgroupfileset dir="${lib.dir}" includes="**/*.jar"/>
+            <manifest>
+                <attribute name="Main-Class" value="${Main.class}"/>
+                <attribute name="Class-Path" value="."/>
+            </manifest>
+        </jar>
+    </target>
+
+</project>
